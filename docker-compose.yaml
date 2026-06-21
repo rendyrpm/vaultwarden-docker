@@ -1,0 +1,12 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      DOMAIN: "https://your-domain.com"
+    volumes:
+      - /opt/vaultwarden-docker/data/:/data/
+    ports:
+      - 8002:80
